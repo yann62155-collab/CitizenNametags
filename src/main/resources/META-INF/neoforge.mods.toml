@@ -1,0 +1,24 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="citizennametags"
+version="1.0.0"
+displayName="CitizenNametags"
+authors="Citizen"
+description='''Masque les pseudos au-dessus de la tête des joueurs côté serveur.'''
+
+[[dependencies.citizennametags]]
+modId="neoforge"
+type="required"
+versionRange="[21.1.215,22)"
+ordering="NONE"
+side="SERVER"
+
+[[dependencies.citizennametags]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1,1.22)"
+ordering="NONE"
+side="SERVER"

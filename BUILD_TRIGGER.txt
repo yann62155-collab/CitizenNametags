@@ -1,0 +1,1 @@
+This commit triggers the CitizenNametags GitHub Actions build.

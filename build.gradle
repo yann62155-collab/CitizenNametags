@@ -14,14 +14,6 @@ java {
     toolchain.languageVersion = JavaLanguageVersion.of(21)
 }
 
-runs {
-    configureEach {
-        systemProperty 'forge.logging.markers', 'REGISTRIES'
-        logLevel = 'INFO'
-    }
-    server {}
-}
-
 repositories {
     mavenCentral()
 }

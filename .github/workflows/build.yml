@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -33,6 +33,13 @@ jobs:
       - name: Upload mod JAR
         uses: actions/upload-artifact@v4
         with:
-          name: CitizenNametags-1.0.0
-          path: build/libs/citizennametags-1.0.0.jar
+          name: CitizenNametags-1.0.1
+          path: build/libs/citizennametags-1.0.1.jar
           if-no-files-found: error
+
+      - name: Publish Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release delete v1.0.1 --yes --cleanup-tag || true
+          gh release create v1.0.1 build/libs/citizennametags-1.0.1.jar --title "CitizenNametags 1.0.1" --notes "Masque les pseudos au-dessus de la tête des joueurs (PC et console). Mod serveur uniquement."

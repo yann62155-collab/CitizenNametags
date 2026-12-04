@@ -1,1 +1,0 @@
-Second build trigger after updating Gradle to 8.13.

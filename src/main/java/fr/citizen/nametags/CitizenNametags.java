@@ -56,7 +56,7 @@ public final class CitizenNametags {
 
         private static void hideTeams(Scoreboard scoreboard) {
             for (PlayerTeam team : scoreboard.getPlayerTeams()) {
-                team.setNameTagVisibility(Team.Visibility.NEVER);
+                hide(team);
             }
         }
 
@@ -66,7 +66,7 @@ public final class CitizenNametags {
             if (hiddenTeam == null) {
                 hiddenTeam = scoreboard.addPlayerTeam(TEAM_NAME);
             }
-            hiddenTeam.setNameTagVisibility(Team.Visibility.NEVER);
+            hide(hiddenTeam);
 
             for (ServerPlayer player : server.getPlayerList().getPlayers()) {
                 if (scoreboard.getPlayersTeam(player.getScoreboardName()) == null) {
@@ -75,11 +75,18 @@ public final class CitizenNametags {
             }
         }
 
+        // N'envoie la mise à jour aux joueurs que si la règle a changé (évite l'envoi toutes les 2 s)
+        private static void hide(PlayerTeam team) {
+            if (team.getNameTagVisibility() != Team.Visibility.NEVER) {
+                team.setNameTagVisibility(Team.Visibility.NEVER);
+            }
+        }
+
         private static void applyToPlayer(ServerPlayer player) {
             Scoreboard scoreboard = player.getServer().getScoreboard();
             PlayerTeam currentTeam = scoreboard.getPlayersTeam(player.getScoreboardName());
             if (currentTeam != null) {
-                currentTeam.setNameTagVisibility(Team.Visibility.NEVER);
+                hide(currentTeam);
                 return;
             }
 
@@ -87,7 +94,7 @@ public final class CitizenNametags {
             if (hiddenTeam == null) {
                 hiddenTeam = scoreboard.addPlayerTeam(TEAM_NAME);
             }
-            hiddenTeam.setNameTagVisibility(Team.Visibility.NEVER);
+            hide(hiddenTeam);
             scoreboard.addPlayerToTeam(player.getScoreboardName(), hiddenTeam);
         }
     }

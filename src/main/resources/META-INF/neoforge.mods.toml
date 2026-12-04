@@ -4,7 +4,7 @@ license="All Rights Reserved"
 
 [[mods]]
 modId="citizennametags"
-version="1.0.0"
+version="1.0.1"
 displayName="CitizenNametags"
 authors="Citizen"
 description='''Masque les pseudos au-dessus de la tête des joueurs côté serveur.'''
